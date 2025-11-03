@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nexus filorium fragilium</title>
+
+  <!-- ============================================= -->
+  <!-- 🧠 STILBEREICH: Maschinenschrift + Grundlayout -->
+  <!-- ============================================= -->
+  <style>
+    body {
+      font-family: monospace;        /* Maschinenschrift-Stil */
+      background-color: #111;        /* Dunkler Hintergrund */
+      color: #eee;                   /* Helle Schrift */
+      padding: 50px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 40px;
+    }
+
+    /* Passwortfeld */
+    input[type="password"] {
+      font-family: monospace;
+      padding: 8px 10px;
+      font-size: 16px;
+      border: 1px solid #888;
+      background-color: #222;
+      color: #fff;
+    }
+
+    button {
+      font-family: monospace;
+      background-color: #333;
+      color: #fff;
+      border: 1px solid #666;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+
+    /* Bilder */
+    .image {
+      width: 300px;
+      border-radius: 8px;
+      margin: 20px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .image:hover {
+      transform: scale(1.05);
+    }
+
+    #content {
+      display: none; /* Versteckt, bis das Passwort stimmt */
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🔒 Введите пароль<br>их много, они сплитены и наравят порваться.<br>не рви их.</h1>
+
+  <!-- ========================= -->
+  <!-- 🔐 PASSWORT-EINGABEBEREICH -->
+  <!-- ========================= -->
+  <input type="password" id="passwordInput" placeholder="кто они...">
+  <button onclick="checkPassword()">Войти</button>
+
+  <p id="errorMessage" style="color: red; display:none;">❌ Неверный пароль<br>русскими, маленькими буквами, во множественным числе</p>
+
+  <!-- ========================= -->
+  <!-- 📦 INHALT DER GEHEIMEN SEITE -->
+  <!-- ========================= -->
+  <div id="content">
+    <h1>не рви - а распутывай</h1>
+
+    <pre style="font-family: monospace;">
+<em>
+<strong>
+НИТИ
+</strong>
+
+Внезапное призрение
+- В голову бьют подозрения
+А что если всё обман? -
+нереальность и лож?
+Этот лапочка в своём
+подвале насмехаясь точит нож?
+
+Убить бы свою наивность!
+- поверила опять!
+Сколько раз самой себе же,
+вдабливая, повторять...
+Что нету справедливости -
+Некому полностью доверять!
+Так проверим же на лживость
+Самозванца опять!!
+
+Чёрными слезами
+Образуется огромная лужа.
+Я чёрная в нутри -
+И я чёрная снаружи!
+
+Пусти!
+Я обрываю нашу нить!
+Оставь! Уйди!
+Мне больно в тебя верить!
+</em>
+
+
+
+Привет.
+
+Начну с последней буквы кириллического алфавита.
+
+Я хочу рассказать тебе о своих чувствах не чтобы ты меня пожелала, не чтобы манипулировать тобой и не чтобы ты себя чувствовала плохо. - Я хочу, чтобы ты знала, на сколько ты для меня важна.
+
+Я очень скучаю по тебе и чувствую глубокую боль при мысли о том, что мы можем не увидится, или я даже не узнаю, как у тебя дела. Хоть я и способен выдержать эти чувства, и понимаю тебя - мне всё-же грустно и я действительно переживаю.
+Зная, как ты относишься к "жалости" и слабости - скажу, что мне не страшно показаться слабым и жалким. Я делюсь с тобой своими искренними чувствами - а это не может быть чем-то плохим.
+Я не сломаюсь. Но я очень хочу, чтобы ты продолжала быть частью моей жизни. Я только догадываюсь о мотивах твоего резкого обрыва контакта (надеюсь, что у тебя всё "хорошо") и пряниму любое твоё решение... Но очень хотел бы продолжить общение и услышать, каких отношений ты-бы желала. Давай обсудим с тобой, как это реализовать. У меня есть идеи...
+Если найдутся сили и желание, то пожалуйста напиши мне. Я очень жду.
+
+На сердце боль,
+взгляд смотрит в небо
+- ждёт ответа.
+Душа не верит
+в то, что нету
+- тебя уже нету.
+<em>(Трэшовенько и кичёвенько конечно ^^, но что поделать? xD такие вот умение ассоциации.)</em>
+</pre>
+
+    <!-- ========================= -->
+    <!-- 🖼️ BILDER MIT HOVER + KLICK -->
+    <!-- ========================= -->
+    <div>
+      <!-- 🖼️ Bild 1 -->
+      <img 
+        id="image1"
+        class="image"
+        src="BILD1_URL_HIER_EINFÜGEN.jpg"
+        data-alt="BILD1_WECHSEL.jpg"
+        onclick="toggleImage(this)"
+        onmouseover="hoverImage(this)" 
+        onmouseout="unhoverImage(this)"
+      >
+
+      <!-- 🖼️ Bild 2 -->
+      <img 
+        id="image2"
+        class="image"
+        src="BILD2_URL_HIER_EINFÜGEN.jpg"
+        data-alt="BILD2_WECHSEL.jpg"
+        onclick="toggleImage(this)"
+        onmouseover="hoverImage(this)" 
+        onmouseout="unhoverImage(this)"
+      >
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 💬 JAVASCRIPT: Passwort, Bildwechsel, Logging -->
+  <!-- ============================================ -->
+  <script>
+    // ===========================
+    // 🧩 1. DEINE EINSTELLUNGEN
+    // ===========================
+    const PASSWORD = "нити";  // <--- ÄNDERE HIER dein Passwort!
+    const TELEGRAM_LOG_URL = "https://DEINE-VERCEL-ODER-NETLIFY-URL.vercel.app/log?token=8053185597:AAGPfRe42uo-6NcI-5WaesjhXci1VuiLdG0&chat=5103595768";
+    // Hinweis: Dieser Bildaufruf löst Telegram-Nachricht aus. Funktioniert sicher, ohne JavaScript!
+
+    // ===========================
+    // 🔐 2. Passwort-Prüfung
+    // ===========================
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      if (input === PASSWORD) {
+        document.getElementById("content").style.display = "block";
+        document.getElementById("errorMessage").style.display = "none";
+
+        // Telegram Logging auslösen (über Bildaufruf)
+        const img = new Image();
+        img.src = TELEGRAM_LOG_URL + "&t=" + new Date().getTime();
+
+        // Passwortfeld ausblenden
+        document.querySelector("h1").style.display = "none";
+        document.getElementById("passwordInput").style.display = "none";
+        document.querySelector("button").style.display = "none";
+      } else {
+        document.getElementById("errorMessage").style.display = "block";
+      }
+    }
+
+    // ===========================
+    // 🖼️ 3. Bildwechsel bei Hover + Klick
+    // ===========================
+    function hoverImage(img) {
+      if (!img.dataset.toggled) {
+        img.src = img.dataset.alt;
+      }
+    }
+
+    function unhoverImage(img) {
+      if (!img.dataset.toggled) {
+        const original = img.getAttribute("src-original") || img.src;
+        img.src = original;
+      }
+    }
+
+    function toggleImage(img) {
+      const current = img.src;
+      const alt = img.dataset.alt;
+
+      if (img.dataset.toggled) {
+        img.src = img.getAttribute("src-original");
+        img.dataset.toggled = "";
+      } else {
+        if (!img.getAttribute("src-original")) {
+          img.setAttribute("src-original", current);
+        }
+        img.src = alt;
+        img.dataset.toggled = "true";
+      }
+    }
+  </script>
+
+  <script>
+fetch('https://DEINPROJECTNAME.vercel.app/api/notify')
+  .catch(e => console.log('Notification failed:', e));
+  </script>
+  
+</body>
+</html>
